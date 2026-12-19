@@ -1,0 +1,22 @@
+{
+  "run_id": "00d73dd7-6718-4255-b4be-cab89f7e5e13",
+  "started_at": "2026-12-19T12:23:16.766461+00:00",
+  "status": "completed_with_rejections",
+  "pages": 3,
+  "source_rows": 6,
+  "accepted_unique": 3,
+  "exact_duplicates": 1,
+  "rejected_rows": 2,
+  "applied": 3,
+  "unchanged": 0,
+  "stale": 0,
+  "reconciliation": {
+    "missing_ids": [],
+    "mismatched_ids": [],
+    "target_only_ids": []
+  },
+  "rejection_reasons": {
+    "invalid amount_cents": 1,
+    "invalid updated_at": 1
+  }
+}

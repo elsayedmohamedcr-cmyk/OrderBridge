@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "OrderBridge \u2014 local API checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Orders page 1",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/orders?page=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful response', () => pm.response.to.have.status(200));",
+              "pm.test('Orders envelope', () => { const body = pm.response.json(); pm.expect(body.orders).to.be.an('array'); pm.expect(body).to.have.property('next_page'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders page 2",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/orders?page=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful response', () => pm.response.to.have.status(200));",
+              "pm.test('Orders envelope', () => { const body = pm.response.json(); pm.expect(body.orders).to.be.an('array'); pm.expect(body).to.have.property('next_page'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
